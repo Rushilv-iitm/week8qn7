@@ -25,6 +25,13 @@
         margin-top: 10px;
         width: 700px;
     }
+    pre {
+        background: #eee;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 14px;
+        overflow-x: auto;
+    }
 </style>
 </head>
 <body>
@@ -35,8 +42,33 @@
 <p><b>Email ID: 23f2000060@ds.study.iitm.ac.in</b></p>
 <p><b>HR Department Count: 14</b></p>
 
-<!-- Placeholder image (not required to validate) -->
-<img src="https://via.placeholder.com/700x400?text=Department+Histogram+Chart">
+<!-- Histogram Placeholder -->
+<img src="https://via.placeholder.com/700x400?text=Employee+Department+Histogram">
+
+<h3>🔽 Python Code Used to Generate This Visualization</h3>
+
+<pre>
+# Employee Performance Visualization
+# Email for verification: 23f2000060@ds.study.iitm.ac.in
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("employees.csv")
+
+hr_count = (df["Department"] == "HR").sum()
+print("Frequency count for HR department:", hr_count)
+
+plt.figure(figsize=(10, 6))
+sns.countplot(x="Department", data=df, palette="Blues_r", edgecolor="black")
+plt.title("Department Distribution of Employees")
+plt.xlabel("Department")
+plt.ylabel("Number of Employees")
+plt.grid(axis="y", linestyle="--", linewidth=0.5, alpha=0.7)
+plt.tight_layout()
+plt.savefig("plot.png")
+</pre>
 
 </div>
 
