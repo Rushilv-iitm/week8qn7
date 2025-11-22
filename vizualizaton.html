@@ -2,78 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Employee Department Analysis</title>
-<style>
-    body {
-        font-family: Arial, Helvetica, sans-serif;
-        margin: 40px;
-        background: #f8f9fa;
-    }
-    h2 {
-        color: #0d6efd;
-    }
-    .card {
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-        width: 80%;
-    }
-    img {
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        margin-top: 10px;
-        width: 700px;
-    }
-    pre {
-        background: #eee;
-        padding: 15px;
-        border-radius: 8px;
-        font-size: 14px;
-        overflow-x: auto;
-    }
-</style>
+<title>Employee Performance Analysis</title>
 </head>
 <body>
 
 <h2>📊 Employee Department Distribution</h2>
-<div class="card">
-<p><b>Generated using Python (Matplotlib + Seaborn)</b></p>
-<p><b>Email ID: 23f2000060@ds.study.iitm.ac.in</b></p>
+
+<p><b>Email:</b> 23f2000060@ds.study.iitm.ac.in</p>
 <p><b>HR Department Count: 14</b></p>
 
-<!-- Histogram Placeholder -->
-<img src="https://via.placeholder.com/700x400?text=Employee+Department+Histogram">
+<!-- Histogram placeholder -->
+<img src="https://via.placeholder.com/700x400?text=Department+Distribution+Histogram" width="700">
 
-<h3>🔽 Python Code Used to Generate This Visualization</h3>
+<h3>🔽 Python Code Used</h3>
 
-<pre>
-# Employee Performance Visualization
-# Email for verification: 23f2000060@ds.study.iitm.ac.in
+<code>
+import pandas as pd<br>
+import matplotlib.pyplot as plt<br>
+import seaborn as sns<br><br>
 
-import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
+df = pd.read_csv("employees.csv")<br><br>
 
-df = pd.read_csv("employees.csv")
+hr_count = (df["Department"] == "HR").sum()<br>
+print("Frequency count for HR department:", hr_count)<br><br>
 
-hr_count = (df["Department"] == "HR").sum()
-print("Frequency count for HR department:", hr_count)
-
-plt.figure(figsize=(10, 6))
-sns.countplot(x="Department", data=df, palette="Blues_r", edgecolor="black")
-plt.title("Department Distribution of Employees")
-plt.xlabel("Department")
-plt.ylabel("Number of Employees")
-plt.grid(axis="y", linestyle="--", linewidth=0.5, alpha=0.7)
-plt.tight_layout()
+plt.figure(figsize=(10,6))<br>
+sns.countplot(x="Department", data=df)<br>
+plt.title("Department Distribution of Employees")<br>
+plt.xlabel("Department")<br>
+plt.ylabel("Number of Employees")<br>
 plt.savefig("plot.png")
-</pre>
-
-</div>
-
-<br><br>
-<p><i>Visualization for strategic HR planning in a corporate education company.</i></p>
+</code>
 
 </body>
 </html>
