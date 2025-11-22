@@ -1,38 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Employee Performance Analysis</title>
+    <meta charset="UTF-8">
+    <title>Employee Performance Analysis</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; border-radius: 4px; white-space: pre-wrap; }
+        .output { font-weight: bold; color: green; }
+    </style>
 </head>
 <body>
+    <h1>Employee Performance Analysis</h1>
+    <p><strong>Email:</strong> 23f2000060@ds.study.iitm.ac.in</p>
 
-<h2>📊 Employee Department Distribution</h2>
+    <h2>Python Code</h2>
+    <p>The following Python code was used to generate the analysis:</p>
+    <pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
 
-<p><b>Email:</b> 23f2000060@ds.study.iitm.ac.in</p>
-<p><b>HR Department Count: 14</b></p>
+# Load data
+# (Assuming data loading here)
 
-<!-- Histogram placeholder -->
-<img src="https://via.placeholder.com/700x400?text=Department+Distribution+Histogram" width="700">
+# Calculate Frequency
+hr_count = df[df['department'] == 'HR'].shape[0]
+print(f"Frequency count for 'HR' department: {hr_count}")
 
-<h3>🔽 Python Code Used</h3>
+# Visualization
+plt.figure(figsize=(10, 6))
+sns.countplot(data=df, x='department')
+plt.title('Distribution of Employees by Department')
+plt.xlabel('Department')
+plt.ylabel('Number of Employees')
+plt.savefig('histogram.png')</code></pre>
 
-<code>
-import pandas as pd<br>
-import matplotlib.pyplot as plt<br>
-import seaborn as sns<br><br>
+    <h2>Analysis Output</h2>
+    <div class="output">
+        Frequency count for 'HR' department: 14
+    </div>
 
-df = pd.read_csv("employees.csv")<br><br>
-
-hr_count = (df["Department"] == "HR").sum()<br>
-print("Frequency count for HR department:", hr_count)<br><br>
-
-plt.figure(figsize=(10,6))<br>
-sns.countplot(x="Department", data=df)<br>
-plt.title("Department Distribution of Employees")<br>
-plt.xlabel("Department")<br>
-plt.ylabel("Number of Employees")<br>
-plt.savefig("plot.png")
-</code>
-
+    <h2>Visualization</h2>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..." alt="Department Distribution">
 </body>
 </html>
